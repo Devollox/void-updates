@@ -1,30 +1,132 @@
+@font-face {
+	font-family: 'Inter Variable';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('https://static.linear.app/fonts/InterVariable.woff2?v=4.1') format('woff2');
+}
+
+:root {
+	--bg-sidebar-dark: #09090a;
+	--bg-base-color-dark: #121213;
+	--bg-border-color-dark: #212224;
+	--content-color-dark: #6b6f76;
+	--content-highlight-color-dark: #ffffff;
+	--color-bg-primary-dark: #121213;
+	--color-bg-secondary-dark: #18181a;
+	--color-bg-tertiary-dark: #1f2023;
+	--color-bg-quaternary-dark: #27282c;
+	--control-tertiary-hover-dark: #ffffff14;
+	--control-tertiary-selected-dark: #ffffff1f;
+	--border-secondary-dark: #2c2d30;
+	--text-secondary-dark: #97979a;
+	--text-tertiary-dark: #6b6f76;
+	--logs-error-indicator: #ed6666;
+	--logs-success-indicator: #4caf78;
+	--logs-warn-indicator: #d5a24a;
+
+	--bg-color: var(--bg-sidebar-dark);
+	--bg-base-color: var(--bg-base-color-dark);
+	--bg-border-color: var(--bg-border-color-dark);
+	--color-bg-primary: var(--color-bg-primary-dark);
+	--color-bg-secondary: var(--color-bg-secondary-dark);
+	--color-bg-tertiary: var(--color-bg-tertiary-dark);
+	--color-bg-quaternary: var(--color-bg-quaternary-dark);
+	--control-tertiary-hover: var(--control-tertiary-hover-dark);
+	--control-tertiary-selected: var(--control-tertiary-selected-dark);
+	--border-secondary: var(--border-secondary-dark);
+	--content-color: var(--content-color-dark);
+	--content-highlight-color: var(--content-highlight-color-dark);
+	--text-secondary: var(--text-secondary-dark);
+	--text-tertiary: var(--text-tertiary-dark);
+
+	--radius-card: 10px;
+	--radius-control: 8px;
+	--radius-badge: 4px;
+	--radius-chip: 6px;
+	--radius-rounded: 9999px;
+	--editor-hairline: 1px;
+
+	--speed-quickTransition: 0.1s;
+	--speed-regularTransition: 0.25s;
+	--ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	--ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+	--ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+	--font-regular: 'Inter Variable', Arial, Helvetica, sans-serif;
+	--font-monospace: 'JetBrains Mono', 'SFMono Regular', Consolas, monospace;
+
+	--focus-ring-color: #a1a6b3;
+	--focus-ring-width: 1px;
+	--focus-ring-outline: var(--focus-ring-width) solid var(--focus-ring-color);
+	--selection-bg: rgba(161, 166, 179, 0.22);
+
+	--loading-error-secondary-shadow: 0px 4px 4px -1px #0000000a, 0px 1px 1px 0px #00000014;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html,
+body,
+#root {
+	width: 100%;
+	height: 100%;
+}
+
 html {
-	background:
-		radial-gradient(circle at top, rgba(255, 255, 255, 0.03), transparent 28%),
-		linear-gradient(180deg, #070707 0%, #040404 100%);
-	text-align: center;
-	color: white;
+	background-color: var(--bg-color);
+	overflow: hidden;
 }
 
 body {
-	background:
-		radial-gradient(circle at top, rgba(255, 255, 255, 0.03), transparent 28%),
-		linear-gradient(180deg, #070707 0%, #040404 100%);
-	margin: 0;
-	color: white;
-	font-family: 'Inter', sans-serif;
+	background-color: var(--bg-color);
+	color: var(--content-highlight-color);
+	font-family: var(--font-regular);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.5;
+	letter-spacing: normal;
+	overflow: hidden;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	user-select: none;
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+	outline: none;
+}
+
+a {
+	text-decoration: none;
 }
 
 ::selection {
-	background: rgba(255, 255, 255, 0.14);
-	color: #ffffff;
-	border-radius: 4px;
-	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+	background: var(--selection-bg);
+	color: var(--content-highlight-color);
 }
 
-::-moz-selection {
-	background: rgba(255, 255, 255, 0.14);
-	color: #ffffff;
-	border-radius: 4px;
-	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+.mono {
+	font-family: var(--font-monospace);
+	font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }

@@ -8,29 +8,17 @@ interface ProgressPanelProps {
 }
 
 export function ProgressPanel(props: ProgressPanelProps) {
-	const { mode, progress, progressLabel } = props
-
-	const isInstallingApp = mode === 'install'
+	const { progress } = props
 
 	return (
-		<div className='wrapper-block-progress'>
-			{isInstallingApp && (
-				<div className='progress-block'>
-					<div className='progress-header'>
-						<span>install progress</span>
-						<span className='progress-percent'>{`${progress}%`}</span>
-					</div>
-					<div className='progress-bar'>
-						<div
-							className='progress-fill'
-							style={{
-								width: `${progress}%`,
-							}}
-						/>
-					</div>
-					<div className='progress-label'>{progressLabel}</div>
-				</div>
-			)}
+		<div className='progress'>
+			<div className='progress-meta'>
+				<span className='progress-label'>Update progress</span>
+				<span className='progress-pct'>{progress}%</span>
+			</div>
+			<div className='progress-track'>
+				<div className='progress-fill' style={{ width: `${progress}%` }} />
+			</div>
 		</div>
 	)
 }
