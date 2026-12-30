@@ -1,5 +1,4 @@
 import './App.css'
-import { Header } from './components/header'
 import { ProgressPanel } from './components/progress-panel'
 import { useInstaller } from './hooks/use-installer'
 
@@ -7,12 +6,15 @@ function App() {
 	const state = useInstaller()
 
 	return (
-		<div className='AppRoot'>
-			<div className='installer-shell'>
-				<Header statusLabel={state.statusLabel} statusDotClass={state.statusDotClass} />
+		<div className='app'>
+			<div className='app-body'>
+				<div className='app-content'>
+					<div className='updater-page'>
+						<div className='page-heading'>
+							<h1>Updating Void Presence</h1>
+							<p>{state.progressLabel}</p>
+						</div>
 
-				<div className='installer-main'>
-					<div className='left-pane'>
 						<ProgressPanel
 							mode={state.mode}
 							progress={state.progress}

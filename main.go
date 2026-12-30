@@ -80,13 +80,13 @@ func main() {
 	err := wails.Run(&options.App{
 		Title:         title,
 		Width:         480,
-		Height:        148,
+		Height:        120,
 		Frameless:     true,
 		DisableResize: true,
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
-		BackgroundColour: &options.RGBA{R: 5, G: 5, B: 5, A: 1},
+		BackgroundColour: &options.RGBA{R: 9, G: 9, B: 10, A: 1},
 		OnStartup: func(ctx context.Context) {
 			log.Printf("main: OnStartup called")
 			app.startup(ctx)
